@@ -120,7 +120,7 @@ export default async function ProjectPage({
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-dim"
             >
               Explore live project <ExternalLink className="h-4 w-4" />
             </a>
@@ -205,7 +205,7 @@ export default async function ProjectPage({
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-dim"
               >
                 Visit live site <ExternalLink className="h-4 w-4" />
               </a>

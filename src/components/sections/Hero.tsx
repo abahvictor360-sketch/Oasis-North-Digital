@@ -45,7 +45,7 @@ export default function Hero({
             <div className="mt-8 flex flex-wrap gap-3">
               <BookButton
                 bookingUrl={profile.bookingUrl}
-                className="inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim"
+                className="inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-on-accent transition hover:bg-accent-dim"
               />
               <a
                 href="#portfolio"

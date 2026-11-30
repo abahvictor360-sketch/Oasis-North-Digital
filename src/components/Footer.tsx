@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SERVICE_PAGES, type ProfileData } from "@/content/site";
 import { SocialIcon } from "./icons";
 import { BrandMark, MapleLeaf } from "./BrandMark";
+import { ThemePicker } from "./ThemeToggle";
 import BookButton from "./BookButton";
 
 const COMPANY = [
@@ -116,7 +117,7 @@ export default function Footer({ profile: PROFILE }: { profile: ProfileData }) {
           <div className="mt-6 flex flex-wrap gap-3">
             <BookButton
               bookingUrl={PROFILE.bookingUrl}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-dim"
             />
             <Link
               href="/#contact"
@@ -132,6 +133,7 @@ export default function Footer({ profile: PROFILE }: { profile: ProfileData }) {
         <p>
           © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
         </p>
+        <ThemePicker />
         <p className="flex items-center gap-2">
           <MapleLeaf className="h-3.5 w-3.5 text-[#ef4444]" />
           Proudly built in Canada

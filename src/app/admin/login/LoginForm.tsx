@@ -18,7 +18,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 font-semibold text-[#06150d] transition hover:bg-accent-dim disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 font-semibold text-on-accent transition hover:bg-accent-dim disabled:opacity-60"
       >
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         Sign in

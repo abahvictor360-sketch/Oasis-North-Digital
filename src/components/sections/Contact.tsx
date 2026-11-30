@@ -114,7 +114,7 @@ export default function Contact({
               </p>
               <BookButton
                 bookingUrl={profile.bookingUrl}
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-dim"
               />
             </div>
             <a
@@ -277,7 +277,7 @@ export default function Contact({
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim disabled:opacity-60"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-dim disabled:opacity-60"
               >
                 {status === "sending" ? (
                   <>

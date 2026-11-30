@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Sora, Inter } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const display = Sora({
@@ -56,6 +57,14 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f9fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1116" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -66,7 +75,12 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       lang="en-CA"
       className={`${display.variable} ${body.variable} antialiased`}
+      // The inline theme script sets data-theme before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to content

@@ -71,7 +71,7 @@ export default async function PageShell({
               <div className="mt-6 flex flex-wrap gap-3">
                 <BookButton
                   bookingUrl={profile.bookingUrl}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-dim"
                 />
                 <Link
                   href="/#contact"
