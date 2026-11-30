@@ -205,7 +205,7 @@ export default async function PostPage({
             </p>
             <Link
               href="/#contact"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-dim"
             >
               Start a project
             </Link>

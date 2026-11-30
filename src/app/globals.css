@@ -4,7 +4,13 @@
    Oasis Orchard Stack — northern-night navy + a single oasis-teal accent
 --------------------------------------------------------------------------- */
 
-:root {
+/* Dark is the default palette (and the no-JavaScript fallback). The inline
+   script in layout.tsx sets data-theme="light" | "dark" on <html> from the
+   visitor's saved choice, or from their system setting when they have not
+   chosen one. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1116;
   --bg-elevated: #10181f;
   --bg-card: #121b23;
@@ -13,7 +19,43 @@
   --text-muted: #a3b1bb;
   --accent: #2ee6c5;
   --accent-dim: #1fb89d;
+  --on-accent: #06150d;
+  --scrollbar: #333;
 }
+
+/* Light palette: the same teal, deepened so it stays readable on white. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f9fa;
+  --bg-elevated: #ecf2f4;
+  --bg-card: #ffffff;
+  --border: #d6e0e5;
+  --text: #0b1116;
+  --text-muted: #4b5b67;
+  --accent: #0f766e;
+  --accent-dim: #115e59;
+  --on-accent: #ffffff;
+  --scrollbar: #c3cfd6;
+}
+
+/* No JavaScript: still follow the system setting. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #f6f9fa;
+    --bg-elevated: #ecf2f4;
+    --bg-card: #ffffff;
+    --border: #d6e0e5;
+    --text: #0b1116;
+    --text-muted: #4b5b67;
+    --accent: #0f766e;
+    --accent-dim: #115e59;
+    --on-accent: #ffffff;
+    --scrollbar: #c3cfd6;
+  }
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-bg: var(--bg);
@@ -24,6 +66,7 @@
   --color-muted: var(--text-muted);
   --color-accent: var(--accent);
   --color-accent-dim: var(--accent-dim);
+  --color-on-accent: var(--on-accent);
 
   --font-display: var(--font-display);
   --font-sans: var(--font-body);
@@ -39,6 +82,9 @@ html {
 
 body {
   background: var(--bg);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
   color: var(--text);
   font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -80,7 +126,7 @@ section {
   border-radius: 0.5rem;
   background: var(--accent);
   padding: 0.8rem 1rem;
-  color: #06150d;
+  color: var(--on-accent);
   font-weight: 600;
 }
 .skip-link:focus {
@@ -95,7 +141,7 @@ section {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--scrollbar);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -104,7 +150,7 @@ section {
 
 ::selection {
   background: var(--accent);
-  color: #06150d;
+  color: var(--on-accent);
 }
 
 /* Reusable accent helpers */
@@ -134,8 +180,8 @@ section {
 
 .accent-glow {
   box-shadow:
-    0 0 0 1px rgba(40, 233, 140, 0.25),
-    0 18px 40px -12px rgba(40, 233, 140, 0.25);
+    0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 18px 40px -12px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 /* Testimonials marquee — continuous left-to-right slide */
@@ -175,6 +221,6 @@ section {
 @media (hover: hover) and (pointer: fine) {
   .group:hover .service-icon-box {
     background-color: var(--accent);
-    color: #06150d;
+    color: var(--on-accent);
   }
 }

@@ -62,7 +62,7 @@ export default function AdminNav({
           >
             {n.label}
             {n.badge ? (
-              <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold leading-none text-[#06150d]">
+              <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold leading-none text-on-accent">
                 {n.badge}
               </span>
             ) : null}

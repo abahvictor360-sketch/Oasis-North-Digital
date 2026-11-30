@@ -17,7 +17,7 @@ export default function Pricing({ pricing: PRICING }: { pricing: PricingTier[] }
               }`}
             >
               {tier.highlighted && (
-                <span className="mb-4 inline-flex w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-[#06150d]">
+                <span className="mb-4 inline-flex w-fit rounded-full bg-accent px-3 py-1 text-xs font-semibold text-on-accent">
                   Most popular
                 </span>
               )}
@@ -36,7 +36,7 @@ export default function Pricing({ pricing: PRICING }: { pricing: PricingTier[] }
                 href="#contact"
                 className={`mt-8 block rounded-full py-3 text-center font-semibold transition ${
                   tier.highlighted
-                    ? "bg-accent text-[#06150d] hover:bg-accent-dim"
+                    ? "bg-accent text-on-accent hover:bg-accent-dim"
                     : "border border-border hover:border-accent hover:text-accent"
                 }`}
               >

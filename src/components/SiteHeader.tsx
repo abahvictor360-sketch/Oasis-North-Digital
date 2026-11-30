@@ -8,6 +8,7 @@ import { NAV_ITEMS, SERVICE_PAGES, type ProfileData } from "@/content/site";
 import { BrandMark, MapleLeaf } from "./BrandMark";
 import { SocialIcon } from "./icons";
 import BookButton from "./BookButton";
+import { ThemePicker, ThemeToggle } from "./ThemeToggle";
 
 // "Home" is the logo and "Contact" is the call to action, so the text links
 // cover the sections in between. Services gets a dropdown of its pages.
@@ -141,7 +142,7 @@ export default function SiteHeader({ profile }: { profile: ProfileData }) {
           scrolled ? "border-border bg-bg/90" : "border-transparent bg-bg/70"
         }`}
       >
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-6 sm:px-10 lg:px-12 box-content">
+        <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-3 sm:gap-6 px-6 sm:px-10 lg:px-12 box-content">
           <Link href="/" aria-label={`${profile.name} home`}>
             {logo}
           </Link>
@@ -210,7 +211,8 @@ export default function SiteHeader({ profile }: { profile: ProfileData }) {
             )}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
             <a
               href={href("contact")}
               className="hidden items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition hover:border-accent hover:text-accent xl:inline-flex"
@@ -219,14 +221,14 @@ export default function SiteHeader({ profile }: { profile: ProfileData }) {
             </a>
             <BookButton
               bookingUrl={profile.bookingUrl}
-              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-dim sm:inline-flex"
             >
               Book appointment
             </BookButton>
             <BookButton
               bookingUrl={profile.bookingUrl}
               icon={false}
-              className="flex h-10 items-center rounded-lg bg-accent px-3 text-sm font-semibold text-[#06150d] sm:hidden"
+              className="flex h-10 items-center rounded-lg bg-accent px-3 text-sm font-semibold text-on-accent sm:hidden"
             >
               Book
             </BookButton>
@@ -301,7 +303,7 @@ export default function SiteHeader({ profile }: { profile: ProfileData }) {
           <BookButton
             bookingUrl={profile.bookingUrl}
             onClick={() => setMenuOpen(false)}
-            className="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-[#06150d]"
+            className="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-on-accent"
           />
           <a
             href={href("contact")}
@@ -310,6 +312,12 @@ export default function SiteHeader({ profile }: { profile: ProfileData }) {
           >
             Get a quote <ArrowUpRight className="h-4 w-4" />
           </a>
+          <div className="mt-8 flex items-center justify-between gap-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+              Theme
+            </span>
+            <ThemePicker />
+          </div>
           <div className="mt-8 flex items-center gap-3">
             {profile.socials.map((s) => (
               <a

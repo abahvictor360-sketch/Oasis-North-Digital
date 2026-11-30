@@ -242,7 +242,7 @@ export default function BookingForm({
                 onClick={() => setTime(slot)}
                 className={`rounded-lg border px-2 py-2.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${
                   selected
-                    ? "border-accent bg-accent font-semibold text-[#06150d]"
+                    ? "border-accent bg-accent font-semibold text-on-accent"
                     : "border-border hover:border-accent/60"
                 }`}
               >
@@ -346,7 +346,7 @@ export default function BookingForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-[#06150d] transition hover:bg-accent-dim disabled:opacity-60 sm:w-auto"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition hover:bg-accent-dim disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? (
           <>

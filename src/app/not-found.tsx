@@ -19,7 +19,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-[#06150d] transition hover:bg-accent-dim"
+          className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-on-accent transition hover:bg-accent-dim"
         >
           <Home className="h-4 w-4" /> Back to homepage
         </Link>

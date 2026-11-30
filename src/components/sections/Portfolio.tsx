@@ -82,7 +82,7 @@ export default function Portfolio({
               type="button"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`rounded-full border px-4 py-2.5 text-sm font-medium transition ${filter === f ? "border-accent bg-accent text-[#06150d]" : "border-border text-muted hover:border-accent hover:text-text"}`}
+              className={`rounded-full border px-4 py-2.5 text-sm font-medium transition ${filter === f ? "border-accent bg-accent text-on-accent" : "border-border text-muted hover:border-accent hover:text-text"}`}
             >
               {f}
             </button>
