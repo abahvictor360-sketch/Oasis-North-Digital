@@ -47,6 +47,16 @@ Audit date: 19 December 2026, against a local production build of all 59 sitemap
 | Service-page answers | Each service page now answers four questions specific to that service instead of repeating four general ones, with matching `FAQPage` markup and the same answers in `llms.txt`. The service provider node uses the same `ProfessionalService` type and `@id` as the homepage. |
 | Founder | The founder is no longer named on public pages, in structured data, in `llms.txt` or in the data sent to the browser. Name, title and photo remain editable in the admin. Run `supabase/migrations/2026-12-19-remove-founder.sql` to clean the stored About text; public pages already rewrite it until then. |
 
+### Local: Moncton and Dieppe
+
+The studio is based in Moncton, New Brunswick, and serves Moncton and Dieppe locally plus clients across Canada.
+
+- Organization markup has a city-level address (Moncton, NB, CA; no street address is published) and `areaServed` of Moncton, Dieppe, New Brunswick and Canada.
+- New page `/services/web-development-moncton` with local questions (based in Moncton, bilingual sites for Moncton and Dieppe, local search, cost), marked up as `FAQPage`.
+- Homepage title, description, keywords, hero, About, FAQ, header, footer, contact block and `llms.txt` name Moncton and Dieppe while keeping the Canada-wide offer.
+- Untouched CMS copy from November refreshes to the new defaults automatically; `supabase/migrations/2026-12-20-moncton.sql` updates the stored values for the admin.
+- Off-site, the largest local factor is a verified Google Business Profile for Moncton with the same name, phone and website, plus genuine reviews. Bing Places is worth claiming as well.
+
 ## Account-side follow-through
 
 1. Inspect the www homepage and representative service/project URLs in Google Search Console, then submit `https://oasisorchardstack.com/sitemap.xml` if it is not already submitted.

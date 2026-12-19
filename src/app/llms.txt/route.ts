@@ -23,7 +23,7 @@ export async function GET() {
   const lines = [
     `# ${profile.name}`,
     "",
-    `> ${profile.role} serving businesses and individuals across ${profile.location}.`,
+    `> ${profile.role} based in ${profile.location}, serving businesses and individuals in Moncton, Dieppe and across Canada.`,
     "",
     `Contact: ${profile.email} · ${profile.phone} · ${site}`,
     "",

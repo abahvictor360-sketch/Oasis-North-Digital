@@ -101,8 +101,8 @@ export default function Contact({
                 </li>
               </ol>
               <p className="mt-6 border-t border-border pt-5 text-xs leading-relaxed text-muted">
-                Serving businesses and individuals across {profile.location}.
-                Calls booked in your time zone, Pacific to Atlantic.
+                Based in {profile.location}. Serving Moncton, Dieppe and clients
+                across Canada, with calls booked in your time zone.
               </p>
             </div>
             <div className="mt-5 rounded-2xl border border-accent/30 bg-accent/5 p-6">

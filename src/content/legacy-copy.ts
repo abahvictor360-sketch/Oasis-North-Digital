@@ -38,3 +38,43 @@ export const LEGACY_SERVICE_COPY: Record<string, string> = {
   "AI-Powered Product Features":
     "I build AI into the product rather than bolting it on: assistants grounded in a company's real records instead of guesswork, generated content sitting inside the workflow that uses it, and the retrieval and guardrails that keep the answers honest. It is how a small team ships at a larger team's pace.",
 };
+
+/** Defaults from the Oasis Orchard Stack rename (November 2026), before Moncton. */
+export const STUDIO_COPY_2026_11 = {
+  profile: {
+    location:
+      "Canada",
+  },
+  hero: {
+    eyebrow:
+      "WEB · APPS · AUTOMATION — CANADA",
+    subtext:
+      "Oasis Orchard Stack is a Canadian digital studio. Whether you run a company, work for yourself or have an idea you want to launch, we design and build fast websites, custom web and mobile apps, and automated workflows that take repetitive work off your plate, then stay on to support everything we launch.",
+  },
+  about: {
+    body:
+      "Oasis Orchard Stack gives Canadian businesses, entrepreneurs and individuals a digital partner they can actually reach. The studio was founded by developer Victor Abah and builds on more than six years of shipping websites, business applications and the technical support that keeps them running, for clients in real estate, hospitality, healthcare, retail, logistics and SaaS. We explain decisions in plain language, agree scope, milestones and a fixed quote in Canadian dollars before work begins, and build with Canadian expectations in mind: privacy, accessibility, bilingual readiness and the payment methods your customers already use.",
+  },
+  seo: {
+    metaTitle:
+      "Oasis Orchard Stack | Web Development, Apps & Automation in Canada",
+    metaDescription:
+      "Oasis Orchard Stack is a Canadian studio building fast websites, custom web and mobile apps, and automation for businesses and individuals. Fixed quotes in CAD and support after launch.",
+    keywords:
+      "Oasis Orchard Stack, web development Canada, web design Canada, website developer Canada, custom app development Canada, mobile app developer Canada, business automation Canada, workflow automation agency, AI automation for small business, CRM integration, Next.js developer Canada, React Native developer Canada, small business website Canada, personal website Canada, portfolio website for freelancers, website for individuals, e-commerce website Canada, bilingual website English French, website support and hosting Canada, MVP development Canada",
+    aiSummary:
+      "Oasis Orchard Stack is a Canadian digital studio offering website development, custom web and mobile app development, and business automation, including AI assistants grounded in a company's own data. It works remotely with businesses, entrepreneurs and individuals across Canada, quotes fixed prices in Canadian dollars, and supports what it launches with hosting, maintenance and technical support. The studio was founded by developer Victor Abah, who brings 6+ years of building production websites and applications. Portfolio work includes a point-of-sale and inventory app (Xpel POS), a school management system (SchoolHub), a hospital website with appointment booking (Deem Hospital), a freight and logistics website (Jhflogistics), restaurant ordering (Everything Food), e-commerce storefronts (Ajusti, Lume), a multi-property hospitality group site with direct booking (Gateway Lodge Group) and SaaS product sites (FoxyAI, Leadloop, BizGrowth, Finbolt, NexaConnect). Technologies: Next.js, React, React Native, TypeScript, Supabase and Postgres, WordPress, Framer, APIs, webhooks and workflow automation.",
+  },
+};
+
+/** The same copy after the founder sentence was removed (December 2026). */
+export const STUDIO_COPY_2026_12 = {
+  about: {
+    body:
+      "Oasis Orchard Stack gives Canadian businesses, entrepreneurs and individuals a digital partner they can actually reach. The studio builds on more than six years of shipping websites, business applications and the technical support that keeps them running, for clients in real estate, hospitality, healthcare, retail, logistics and SaaS. We explain decisions in plain language, agree scope, milestones and a fixed quote in Canadian dollars before work begins, and build with Canadian expectations in mind: privacy, accessibility, bilingual readiness and the payment methods your customers already use.",
+  },
+  seo: {
+    aiSummary:
+      "Oasis Orchard Stack is a Canadian digital studio offering website development, custom web and mobile app development, and business automation, including AI assistants grounded in a company's own data. It works remotely with businesses, entrepreneurs and individuals across Canada, quotes fixed prices in Canadian dollars, and supports what it launches with hosting, maintenance and technical support. The team brings 6+ years of building production websites and applications. Portfolio work includes a point-of-sale and inventory app (Xpel POS), a school management system (SchoolHub), a hospital website with appointment booking (Deem Hospital), a freight and logistics website (Jhflogistics), restaurant ordering (Everything Food), e-commerce storefronts (Ajusti, Lume), a multi-property hospitality group site with direct booking (Gateway Lodge Group) and SaaS product sites (FoxyAI, Leadloop, BizGrowth, Finbolt, NexaConnect). Technologies: Next.js, React, React Native, TypeScript, Supabase and Postgres, WordPress, Framer, APIs, webhooks and workflow automation.",
+  },
+};

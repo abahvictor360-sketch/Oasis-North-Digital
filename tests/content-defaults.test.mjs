@@ -142,3 +142,21 @@ test("stored About copy no longer names the founder", async () => {
   assert.doesNotMatch(settings.seo.aiSummary, /founded by/i);
   assert.doesNotMatch(fallback.ABOUT.body, /founded by/i);
 });
+
+test("untouched November copy moves to Moncton; edited copy is kept", async () => {
+  const nov = legacy.STUDIO_COPY_2026_11;
+  const { getSettings } = dataLoader({
+    profile: { location: nov.profile.location },
+    hero: { ...nov.hero, headline: "My own headline" },
+    about: nov.about,
+    seo: nov.seo,
+  });
+  const settings = await getSettings();
+  assert.equal(settings.profile.location, "Moncton, New Brunswick");
+  assert.match(settings.hero.subtext, /Moncton/);
+  assert.equal(settings.hero.headline, "My own headline");
+  assert.match(settings.about.body, /Moncton, Dieppe/);
+  assert.doesNotMatch(settings.about.body, /founded by/i);
+  assert.match(settings.seo.metaTitle, /Moncton/);
+  assert.match(settings.seo.aiSummary, /Moncton/);
+});

@@ -27,8 +27,8 @@ export default function Footer({ profile: PROFILE }: { profile: ProfileData }) {
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            Websites, custom apps and automation for businesses and individuals
-            across Canada.
+            Websites, custom apps and automation from Moncton, New Brunswick,
+            for businesses and individuals in Moncton, Dieppe and across Canada.
           </p>
           <div className="mt-6 flex gap-3">
             {PROFILE.socials.map((s) => (
@@ -109,7 +109,7 @@ export default function Footer({ profile: PROFILE }: { profile: ProfileData }) {
               <span>
                 {PROFILE.location}
                 <span className="mt-1 block text-xs">
-                  Remote across Canada · Pacific to Atlantic
+                  Serving Moncton, Dieppe and all of Canada
                 </span>
               </span>
             </li>
@@ -136,7 +136,7 @@ export default function Footer({ profile: PROFILE }: { profile: ProfileData }) {
         <ThemePicker />
         <p className="flex items-center gap-2">
           <MapleLeaf className="h-3.5 w-3.5 text-[#ef4444]" />
-          Proudly built in Canada
+          Proudly built in Moncton, Canada
         </p>
       </div>
     </footer>

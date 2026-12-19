@@ -7,7 +7,12 @@ import type {
   Service,
   Skill,
 } from "@/content/site";
-import { FAQS, SERVICE_PAGES } from "@/content/site";
+import {
+  AREA_SERVED,
+  BUSINESS_ADDRESS,
+  FAQS,
+  SERVICE_PAGES,
+} from "@/content/site";
 import { PROJECT_PRESENTATION } from "@/content/projects";
 import { getSiteUrl } from "./site-url";
 import { absoluteUrl } from "./seo";
@@ -42,7 +47,7 @@ export function homeStructuredData({
     telephone: profile.phone,
     logo: absoluteUrl("/icon.png"),
     image: absoluteUrl(seo.ogImage || "/og.png"),
-    address: { "@type": "PostalAddress", addressCountry: "CA" },
+    address: BUSINESS_ADDRESS,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -51,7 +56,7 @@ export function homeStructuredData({
       areaServed: "CA",
       availableLanguage: "English",
     },
-    areaServed: { "@type": "Country", name: profile.location },
+    areaServed: AREA_SERVED,
     knowsAbout: [...skills.map((s) => s.name), ...services.map((s) => s.title)],
     sameAs: profile.socials.map((s) => s.url),
     makesOffer: services.map((s) => {
@@ -64,7 +69,7 @@ export function homeStructuredData({
           description: s.description,
           url: absoluteUrl(page ? `/services/${page.slug}` : "/#services"),
           provider: { "@id": orgId },
-          areaServed: { "@type": "Country", name: profile.location },
+          areaServed: AREA_SERVED,
         },
       };
     }),

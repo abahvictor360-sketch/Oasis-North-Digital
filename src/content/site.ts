@@ -30,7 +30,7 @@ export const PROFILE = {
   email: "info@oasisorchardstack.com",
   phone: "+1 902 593 4442",
   phoneRaw: "19025934442", // for tel: and wa.me links
-  location: "Canada",
+  location: "Moncton, New Brunswick",
   handle: "oasisorchardstack",
   // Founder photo, shown with the About section.
   headshot: "/portfolio/victor-headshot.jpg",
@@ -60,12 +60,36 @@ export const PROFILE = {
   ],
 } as const;
 
+/** Where the studio is based (city level; no street address is published). */
+export const BUSINESS_ADDRESS = {
+  "@type": "PostalAddress",
+  addressLocality: "Moncton",
+  addressRegion: "NB",
+  addressCountry: "CA",
+};
+
+/** Local first, then the rest of the country. Used in structured data. */
+export const AREA_SERVED = [
+  {
+    "@type": "City",
+    name: "Moncton",
+    containedInPlace: { "@type": "AdministrativeArea", name: "New Brunswick" },
+  },
+  {
+    "@type": "City",
+    name: "Dieppe",
+    containedInPlace: { "@type": "AdministrativeArea", name: "New Brunswick" },
+  },
+  { "@type": "AdministrativeArea", name: "New Brunswick" },
+  { "@type": "Country", name: "Canada" },
+];
+
 export const HERO = {
-  eyebrow: "WEB · APPS · AUTOMATION — CANADA",
+  eyebrow: "WEB · APPS · AUTOMATION — MONCTON, NB",
   headline:
     "Websites, apps and automation for Canadian businesses and individuals.",
   subtext:
-    "Oasis Orchard Stack is a Canadian digital studio. Whether you run a company, work for yourself or have an idea you want to launch, we design and build fast websites, custom web and mobile apps, and automated workflows that take repetitive work off your plate, then stay on to support everything we launch.",
+    "Oasis Orchard Stack is a digital studio based in Moncton, New Brunswick, working with clients in Moncton, Dieppe and across Canada. Whether you run a company, work for yourself or have an idea you want to launch, we design and build fast websites, custom web and mobile apps, and automated workflows that take repetitive work off your plate, then stay on to support everything we launch.",
   stats: [
     { value: 6, suffix: "+", label: "Years of Experience" },
     { value: 20, suffix: "+", label: "Sites & Apps Shipped" },
@@ -75,7 +99,7 @@ export const HERO = {
 export const ABOUT = {
   eyebrow: "ABOUT THE STUDIO",
   headline: "A focused studio with senior hands on every project.",
-  body: "Oasis Orchard Stack gives Canadian businesses, entrepreneurs and individuals a digital partner they can actually reach. The studio builds on more than six years of shipping websites, business applications and the technical support that keeps them running, for clients in real estate, hospitality, healthcare, retail, logistics and SaaS. We explain decisions in plain language, agree scope, milestones and a fixed quote in Canadian dollars before work begins, and build with Canadian expectations in mind: privacy, accessibility, bilingual readiness and the payment methods your customers already use.",
+  body: "Oasis Orchard Stack is based in Moncton, New Brunswick, and gives businesses, entrepreneurs and individuals in Moncton, Dieppe and across Canada a digital partner they can actually reach. The studio builds on more than six years of shipping websites, business applications and the technical support that keeps them running, for clients in real estate, hospitality, healthcare, retail, logistics and SaaS. We explain decisions in plain language, agree scope, milestones and a fixed quote in Canadian dollars before work begins, and build with Canadian expectations in mind: privacy, accessibility, bilingual readiness and the payment methods your customers already use.",
 };
 
 export type Experience = {
@@ -733,7 +757,7 @@ export const FAQS: Faq[] = [
   {
     question: "What does Oasis Orchard Stack do?",
     answer:
-      "We are a Canadian digital studio that builds three things, for businesses and individuals alike: websites that turn visitors into customers, custom web and mobile apps, and automations that remove repetitive work from your day. Every project is quoted, built and supported by the same small team, so nothing gets lost between a sales rep and a developer you never meet.",
+      "We are a digital studio based in Moncton, New Brunswick, that builds three things, for businesses and individuals alike: websites that turn visitors into customers, custom web and mobile apps, and automations that remove repetitive work from your day. Every project is quoted, built and supported by the same small team, so nothing gets lost between a sales rep and a developer you never meet.",
   },
   {
     question: "Do you work with individuals, or only businesses?",
@@ -741,9 +765,9 @@ export const FAQS: Faq[] = [
       "Both. Alongside companies, we work with freelancers, consultants, creators, job seekers and people with an idea they want to test: a personal or portfolio website, an online shop for a side business, a booking page, a first version of an app, or automating the admin of working for yourself. Projects are scoped to fit, so you only pay for what you actually need.",
   },
   {
-    question: "Do you work with clients across Canada?",
+    question: "Where are you based, and do you work outside Moncton?",
     answer:
-      "Yes. We work remotely with clients in every province and territory, from British Columbia to the Atlantic provinces. Calls are booked in your time zone, quotes and invoices are in Canadian dollars, and progress is visible in a shared project board between meetings.",
+      "We are based in Moncton, New Brunswick, and work with local businesses and individuals in Moncton and Dieppe as well as remotely with clients in every province and territory, from British Columbia to the Atlantic provinces. Calls are booked in your time zone, quotes and invoices are in Canadian dollars, and progress is visible in a shared project board between meetings.",
   },
   {
     question: "What kinds of tasks can you automate?",
@@ -818,7 +842,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     deliverables: [
       "Responsive build, tested on the phones and browsers your customers use",
       "Accessibility designed in from the start, following WCAG guidelines",
-      "Search setup: metadata, structured data, sitemap and local SEO for your city",
+      "Search setup: metadata, structured data, sitemap and local SEO for your city, from Moncton and Dieppe to anywhere in Canada",
       "English and French versions when you need them",
       "A content editor, so you are not paying for every text change",
       "Launch, domain, DNS and hosting handled, then ongoing support",
@@ -944,6 +968,54 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
   },
   {
+    slug: "web-development-moncton",
+    service: "Moncton & Dieppe",
+    title: "Websites, apps and automation for Moncton and Dieppe",
+    metaTitle: "Web Design in Moncton & Dieppe, NB | Oasis Orchard Stack",
+    metaDescription:
+      "Oasis Orchard Stack is a Moncton studio building websites, custom apps and automation for businesses and individuals in Moncton, Dieppe and New Brunswick, quoted in CAD.",
+    intro:
+      "Oasis Orchard Stack is based in Moncton. Building for businesses here changes what gets built: many customers in Moncton and Dieppe expect to be served in French as well as English, they want to book, order and pay on the page, and you want someone local who answers during Atlantic business hours. We plan for all of it from the first call.",
+    sells: [
+      "Local service businesses in Moncton and Dieppe that want more bookings and fewer phone calls",
+      "Shops, restaurants and cafés selling online and in person",
+      "Clinics, studios, trades and professional firms running on manual admin",
+      "Growing teams whose tools no longer talk to each other",
+      "Founders launching a new product or MVP in New Brunswick",
+      "Individuals building a personal brand, portfolio or side business",
+    ],
+    deliverables: [
+      "A team based in Moncton, with meetings in Atlantic Time",
+      "English and French versions for bilingual Moncton and largely francophone Dieppe",
+      "Local SEO for Moncton, Dieppe and the areas you serve",
+      "Quotes and invoices in Canadian dollars, with a fixed scope before work starts",
+      "Payments through providers your customers already trust",
+      "Hosting, domains and email set up and kept running afterwards",
+    ],
+    faqs: [
+      {
+        question: "Are you based in Moncton?",
+        answer:
+          "Yes. Oasis Orchard Stack is based in Moncton, New Brunswick. We work with businesses and individuals in Moncton, Dieppe and the surrounding area, and remotely with clients across Canada, with meetings booked in Atlantic Time.",
+      },
+      {
+        question: "Can you build a bilingual English and French website for Moncton or Dieppe?",
+        answer:
+          "Yes. Moncton is officially bilingual and Dieppe is largely francophone, so many local businesses need both languages. We build sites bilingual-ready, with English and French versions that are easy to keep in step. Translation is supplied by you or a professional translator.",
+      },
+      {
+        question: "Will my business show up when people in Moncton search for it?",
+        answer:
+          "We set up the technical side of local search: page titles and descriptions that name your city, structured data with your service area, a sitemap and fast, accessible pages. Pair that with an up-to-date Google Business Profile and real customer reviews. Nobody can honestly guarantee a ranking, but the foundation is done properly from day one.",
+      },
+      {
+        question: "How much does a website cost in Moncton?",
+        answer:
+          "Every project is quoted individually in Canadian dollars, because a five-page website and a custom booking system are not the same job. Tell us what you need and who it is for, and you get a fixed scope, a timeline and a price before anything starts.",
+      },
+    ],
+  },
+  {
     slug: "web-development-canada",
     service: "Canada",
     title:
@@ -967,7 +1039,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Payments through providers your customers already trust",
       "Bilingual-ready builds with English and French versions available",
       "Privacy-conscious forms and email consent built in",
-      "Meetings in your time zone, Pacific to Atlantic",
+      "Based in Moncton, with meetings in your time zone, Pacific to Atlantic",
       "Hosting, domains and email set up and kept running afterwards",
     ],
     faqs: [
@@ -990,7 +1062,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         question: "Do you work with clients outside my province?",
         answer:
-          "Yes. We work remotely with clients across Canada, from British Columbia to the Atlantic provinces, with meetings booked in your time zone.",
+          "Yes. We are based in Moncton, New Brunswick, and work remotely with clients across Canada, from British Columbia to the Atlantic provinces, with meetings booked in your time zone.",
       },
     ],
   },
@@ -1228,16 +1300,16 @@ export const CONTACT = {
 // SEO (search engines) + AEO (AI / answer engines) — editable in /admin.
 export const SEO = {
   metaTitle:
-    "Oasis Orchard Stack | Web Development, Apps & Automation in Canada",
+    "Oasis Orchard Stack | Websites, Apps & Automation in Moncton & Canada",
   metaDescription:
-    "Oasis Orchard Stack is a Canadian studio building fast websites, custom web and mobile apps, and automation for businesses and individuals. Fixed quotes in CAD and support after launch.",
+    "Web design, custom apps and automation from a studio based in Moncton, New Brunswick, for businesses in Moncton, Dieppe and across Canada. Fixed quotes in CAD.",
   keywords:
-    "Oasis Orchard Stack, web development Canada, web design Canada, website developer Canada, custom app development Canada, mobile app developer Canada, business automation Canada, workflow automation agency, AI automation for small business, CRM integration, Next.js developer Canada, React Native developer Canada, small business website Canada, personal website Canada, portfolio website for freelancers, website for individuals, e-commerce website Canada, bilingual website English French, website support and hosting Canada, MVP development Canada",
+    "Oasis Orchard Stack, web design Moncton, web development Moncton, website developer Moncton NB, web design Dieppe, app development Moncton, business automation Moncton, website support Moncton, New Brunswick web design, bilingual website Moncton, web development Canada, web design Canada, website developer Canada, custom app development Canada, mobile app developer Canada, business automation Canada, workflow automation agency, AI automation for small business, CRM integration, Next.js developer Canada, React Native developer Canada, small business website Canada, personal website Canada, portfolio website for freelancers, website for individuals, e-commerce website Canada, bilingual website English French, website support and hosting Canada, MVP development Canada",
   ogImage: "/og.png",
   // AEO: a concise, factual summary that feeds structured data so AI answer
   // engines (ChatGPT, Perplexity, Google AI) can describe the studio accurately.
   aiSummary:
-    "Oasis Orchard Stack is a Canadian digital studio offering website development, custom web and mobile app development, and business automation, including AI assistants grounded in a company's own data. It works remotely with businesses, entrepreneurs and individuals across Canada, quotes fixed prices in Canadian dollars, and supports what it launches with hosting, maintenance and technical support. The team brings 6+ years of building production websites and applications. Portfolio work includes a point-of-sale and inventory app (Xpel POS), a school management system (SchoolHub), a hospital website with appointment booking (Deem Hospital), a freight and logistics website (Jhflogistics), restaurant ordering (Everything Food), e-commerce storefronts (Ajusti, Lume), a multi-property hospitality group site with direct booking (Gateway Lodge Group) and SaaS product sites (FoxyAI, Leadloop, BizGrowth, Finbolt, NexaConnect). Technologies: Next.js, React, React Native, TypeScript, Supabase and Postgres, WordPress, Framer, APIs, webhooks and workflow automation.",
+    "Oasis Orchard Stack is a digital studio based in Moncton, New Brunswick, offering website development, custom web and mobile app development, and business automation, including AI assistants grounded in a company's own data. It works with businesses, entrepreneurs and individuals in Moncton and Dieppe, and remotely across Canada, quotes fixed prices in Canadian dollars, and supports what it launches with hosting, maintenance and technical support. The team brings 6+ years of building production websites and applications. Portfolio work includes a point-of-sale and inventory app (Xpel POS), a school management system (SchoolHub), a hospital website with appointment booking (Deem Hospital), a freight and logistics website (Jhflogistics), restaurant ordering (Everything Food), e-commerce storefronts (Ajusti, Lume), a multi-property hospitality group site with direct booking (Gateway Lodge Group) and SaaS product sites (FoxyAI, Leadloop, BizGrowth, Finbolt, NexaConnect). Technologies: Next.js, React, React Native, TypeScript, Supabase and Postgres, WordPress, Framer, APIs, webhooks and workflow automation.",
   // Site-ownership verification codes (paste from the respective consoles).
   googleVerification: "", // Google Search Console → google-site-verification
   bingVerification: "", // Bing Webmaster (powers ChatGPT/Copilot AEO) → msvalidate.01

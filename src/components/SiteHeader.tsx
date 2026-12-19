@@ -115,7 +115,7 @@ export default function SiteHeader({ profile }: { profile: ProfileData }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-2 sm:px-10 lg:px-12 box-content">
           <p className="flex items-center gap-2">
             <MapleLeaf className="h-3.5 w-3.5 text-[#ef4444]" />
-            Proudly Canadian · For businesses & individuals, coast to coast ·
+            Based in Moncton, NB · Serving Moncton, Dieppe & all of Canada ·
             Quotes in CAD
           </p>
           <div className="flex items-center gap-5">

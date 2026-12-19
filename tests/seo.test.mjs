@@ -122,7 +122,11 @@ test("homepage entities match visible selected projects without self-review or a
   })["@graph"];
   const org = graph.find((node) => node["@type"] === "ProfessionalService");
   assert.equal(org.name, content.PROFILE.name);
-  assert.equal(org.areaServed.name, content.PROFILE.location);
+  assert.equal(org.address.addressLocality, "Moncton");
+  assert.equal(
+    org.areaServed.map((a) => a.name).join("|"),
+    "Moncton|Dieppe|New Brunswick|Canada",
+  );
   assert.equal(org.description, content.ABOUT.body);
   assert.equal(org.founder, undefined);
   const home = graph.find((node) => node["@type"] === "WebPage");

@@ -7,7 +7,12 @@ import "server-only";
 import { cache } from "react";
 import { createPublicClient } from "./supabase";
 import * as fallback from "@/content/site";
-import { LEGACY_COPY, LEGACY_SERVICE_COPY } from "@/content/legacy-copy";
+import {
+  LEGACY_COPY,
+  LEGACY_SERVICE_COPY,
+  STUDIO_COPY_2026_11,
+  STUDIO_COPY_2026_12,
+} from "@/content/legacy-copy";
 import { mergeContentDefaults, withoutFounder } from "./content-defaults";
 import { uniquePortfolio } from "./portfolio";
 import type {
@@ -41,6 +46,18 @@ const withoutFounderInSeo = (seo: Settings["seo"]) => ({
   aiSummary: withoutFounder(seo.aiSummary ?? ""),
 });
 
+/** Apply each older set of defaults in turn; edited copy is never touched. */
+function refresh<T extends object>(
+  current: T,
+  stored: Partial<T> | null | undefined,
+  ...previous: Partial<Record<keyof T, unknown>>[]
+): T {
+  return previous.reduce<T>(
+    (merged, older) => mergeContentDefaults(current, merged, older),
+    { ...current, ...stored },
+  );
+}
+
 export const getSettings = cache(async (): Promise<Settings> => {
   const sb = createPublicClient();
   const base: Settings = {
@@ -59,14 +76,26 @@ export const getSettings = cache(async (): Promise<Settings> => {
       .single();
     if (!data) return base;
     return {
-      profile: mergeContentDefaults(
+      profile: refresh(
         base.profile,
         data.profile,
         LEGACY_COPY.profile,
+        STUDIO_COPY_2026_11.profile,
       ),
-      hero: mergeContentDefaults(base.hero, data.hero, LEGACY_COPY.hero),
+      hero: refresh(
+        base.hero,
+        data.hero,
+        LEGACY_COPY.hero,
+        STUDIO_COPY_2026_11.hero,
+      ),
       about: withoutFounderInAbout(
-        mergeContentDefaults(base.about, data.about, LEGACY_COPY.about),
+        refresh(
+          base.about,
+          data.about,
+          LEGACY_COPY.about,
+          STUDIO_COPY_2026_11.about,
+          STUDIO_COPY_2026_12.about,
+        ),
       ),
       contact: mergeContentDefaults(
         base.contact,
@@ -74,7 +103,13 @@ export const getSettings = cache(async (): Promise<Settings> => {
         LEGACY_COPY.contact,
       ),
       seo: withoutFounderInSeo(
-        mergeContentDefaults(base.seo, data.seo, LEGACY_COPY.seo),
+        refresh(
+          base.seo,
+          data.seo,
+          LEGACY_COPY.seo,
+          STUDIO_COPY_2026_11.seo,
+          STUDIO_COPY_2026_12.seo,
+        ),
       ),
     };
   } catch {

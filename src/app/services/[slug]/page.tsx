@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
-import { SERVICE_PAGES } from "@/content/site";
+import { AREA_SERVED, SERVICE_PAGES } from "@/content/site";
 import { getPortfolio, getPublicSettings } from "@/lib/data";
 import { withSlugs } from "@/lib/slug";
 import { getSiteUrl } from "@/lib/site-url";
@@ -65,7 +65,10 @@ export default async function ServicePage({
           name: profile.name,
           url: site,
         },
-        areaServed: { "@type": "Country", name: "Canada" },
+        areaServed:
+          page.slug === "web-development-moncton"
+            ? AREA_SERVED.slice(0, 3)
+            : AREA_SERVED,
       },
       // Describes the questions answered visibly on this page.
       {
