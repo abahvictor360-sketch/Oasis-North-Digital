@@ -268,3 +268,28 @@ test("every service page answers its own questions", () => {
     }
   }
 });
+
+test("database sync runs only new migration files, in order", () => {
+  const plan = load("../src/lib/migration-plan.ts");
+  assert.equal(plan.isMigrationFile("2026-12-21-add-faq.sql"), true);
+  assert.equal(plan.isMigrationFile("seed.sql"), false);
+  const files = [
+    { name: "2026-12-22-b.sql", checksum: "b", sql: "" },
+    { name: "2026-11-05-portfolio-sync.sql", checksum: "x", sql: "" },
+    { name: "2026-12-21-a.sql", checksum: "a2", sql: "" },
+    { name: plan.BASELINE_MIGRATION, checksum: "m", sql: "" },
+  ];
+  // First run: everything up to the baseline is recorded, never executed.
+  const baseline = plan.baselineMigrations(files).map((f) => f.name);
+  assert.equal(baseline.sort().join("|"), "2026-11-05-portfolio-sync.sql|2026-12-20-moncton.sql");
+  const applied = [
+    ...baseline.map((name) => ({ name, checksum: "baseline" })),
+    { name: "2026-12-21-a.sql", checksum: "a1" },
+  ];
+  const { status, pending } = plan.planMigrations(files, applied);
+  assert.equal(pending.map((f) => f.name).join("|"), "2026-12-22-b.sql");
+  assert.equal(
+    status.map((s) => `${s.name}:${s.state}`).join("|"),
+    "2026-11-05-portfolio-sync.sql:applied|2026-12-20-moncton.sql:applied|2026-12-21-a.sql:changed|2026-12-22-b.sql:pending",
+  );
+});

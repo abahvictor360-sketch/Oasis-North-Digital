@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // The admin Database page reads the migration files at runtime.
+  outputFileTracingIncludes: {
+    "/admin/database": ["./supabase/migrations/**/*"],
+  },
   images: {
     remotePatterns: [
       {

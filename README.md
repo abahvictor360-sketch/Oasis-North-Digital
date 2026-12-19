@@ -55,6 +55,7 @@ Configure these environment variables in the deployment environment as needed:
 | ------------------------------- | ------------------------------------------------ |
 | `NEXT_PUBLIC_SUPABASE_URL`      | Optional CMS and enquiry database URL            |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public client key, subject to database policies  |
+| `SUPABASE_DB_URL`               | Server-only Postgres connection string (Supabase → Connect → Session pooler) for the admin Database sync |
 | `RESEND_API_KEY`                | Optional notification/email delivery key         |
 | `CONTACT_NOTIFY_EMAIL`          | Destination for enquiry notifications            |
 | `CONTACT_FROM_EMAIL`            | Verified sender identity for production email    |
@@ -67,3 +68,9 @@ For a new database, apply `supabase/schema.sql` and provision the admin account 
 The public site includes visible form labels, keyboard focus indicators, a skip link, a native modal mobile menu, reduced-motion styles and content that is visible before hydration. Project names and descriptions are visible on touch devices. Testimonials remain readable without a moving carousel.
 
 Social preview metadata uses `/og.png`. Canonical URLs, sitemap, project metadata and structured data are generated from the shared content. Review production email/database delivery with the deployment's actual credentials; mocked tests do not establish production connectivity.
+
+## Database migrations from the admin
+
+Put new SQL in `supabase/migrations/` as `YYYY-MM-DD-description.sql`, push, and let the site deploy. In the admin, **Database** lists every file as applied or pending; **Sync database** runs the pending ones on the live database, oldest first, each in its own transaction, and records them in `schema_migrations`. A file that fails is rolled back and stays pending. Editing a file that already ran does not run it again; add a new file instead.
+
+Files up to `2026-12-20-moncton.sql` were applied by hand before sync existed and are recorded as applied the first time the page loads, without being run (several of them re-seed content). Sync needs `SUPABASE_DB_URL`; without it the page explains what to add.

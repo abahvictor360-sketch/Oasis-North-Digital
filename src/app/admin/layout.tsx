@@ -58,6 +58,7 @@ export default async function AdminLayout({
     { href: "/admin", label: "Dashboard" },
     { href: "/admin/submissions", label: "Inbox", badge: unread ?? 0 },
     { href: "/admin/general", label: "Site settings" },
+    { href: "/admin/database", label: "Database" },
     ...resourceLinks.filter((r) => !PROFILE_ONLY.has(r.key)),
   ];
   const more = resourceLinks.filter((r) => PROFILE_ONLY.has(r.key));
