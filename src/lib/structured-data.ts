@@ -16,7 +16,6 @@ import { featuredPortfolioEntries } from "./portfolio";
 export function homeStructuredData({
   profile,
   about,
-  education,
   services,
   skills,
   portfolio,
@@ -24,7 +23,7 @@ export function homeStructuredData({
 }: {
   profile: ProfileData;
   about: AboutData;
-  education: Education[];
+  education?: Education[];
   services: Service[];
   skills: Skill[];
   portfolio: PortfolioItem[];
@@ -54,16 +53,6 @@ export function homeStructuredData({
     },
     areaServed: { "@type": "Country", name: profile.location },
     knowsAbout: [...skills.map((s) => s.name), ...services.map((s) => s.title)],
-    founder: {
-      "@type": "Person",
-      name: profile.founder,
-      jobTitle: profile.founderRole,
-      image: profile.headshot ? absoluteUrl(profile.headshot) : undefined,
-      alumniOf: education.map((e) => ({
-        "@type": "CollegeOrUniversity",
-        name: e.institution,
-      })),
-    },
     sameAs: profile.socials.map((s) => s.url),
     makesOffer: services.map((s) => {
       const page = SERVICE_PAGES.find((page) => page.service === s.title);

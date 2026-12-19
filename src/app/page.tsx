@@ -113,7 +113,7 @@ export default async function Home() {
           <Testimonials testimonials={testimonials} />
           <Services services={services} />
           <Process />
-          <About about={about} profile={profile} />
+          <About about={about} />
           <Skills skills={skills} />
           <Faq />
           <Contact profile={profile} contact={contact} />

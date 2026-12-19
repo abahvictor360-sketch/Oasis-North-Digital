@@ -124,7 +124,7 @@ test("homepage entities match visible selected projects without self-review or a
   assert.equal(org.name, content.PROFILE.name);
   assert.equal(org.areaServed.name, content.PROFILE.location);
   assert.equal(org.description, content.ABOUT.body);
-  assert.equal(org.founder.name, content.PROFILE.founder);
+  assert.equal(org.founder, undefined);
   const home = graph.find((node) => node["@type"] === "WebPage");
   assert.equal(home.about["@id"], org["@id"]);
   const work = graph.find((node) => node["@type"] === "ItemList");

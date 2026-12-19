@@ -23,7 +23,7 @@ export async function GET() {
   const lines = [
     `# ${profile.name}`,
     "",
-    `> ${profile.role} serving businesses and individuals across ${profile.location}. Founded by ${profile.founder}.`,
+    `> ${profile.role} serving businesses and individuals across ${profile.location}.`,
     "",
     `Contact: ${profile.email} · ${profile.phone} · ${site}`,
     "",
