@@ -3,8 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
-import { SERVICE_PAGES, FAQS } from "@/content/site";
-import { getPortfolio, getSettings } from "@/lib/data";
+import { SERVICE_PAGES } from "@/content/site";
+import { getPortfolio, getPublicSettings } from "@/lib/data";
 import { withSlugs } from "@/lib/slug";
 import { getSiteUrl } from "@/lib/site-url";
 import PageShell from "@/components/PageShell";
@@ -43,7 +43,7 @@ export default async function ServicePage({
 
   const [portfolio, { profile }] = await Promise.all([
     getPortfolio(),
-    getSettings(),
+    getPublicSettings(),
   ]);
   const site = getSiteUrl();
   const proof = withSlugs(portfolio, (p) => p.title)
@@ -60,12 +60,23 @@ export default async function ServicePage({
         serviceType: page.sells,
         url: `${site}/services/${page.slug}`,
         provider: {
-          "@type": "Organization",
+          "@type": "ProfessionalService",
           "@id": `${site}#organization`,
           name: profile.name,
           url: site,
         },
         areaServed: { "@type": "Country", name: "Canada" },
+      },
+      // Describes the questions answered visibly on this page.
+      {
+        "@type": "FAQPage",
+        "@id": `${site}/services/${page.slug}#faq`,
+        url: `${site}/services/${page.slug}`,
+        mainEntity: page.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -167,12 +178,12 @@ export default async function ServicePage({
           </div>
         )}
 
-        <div className="mt-16">
+        <div className="mt-16" id="faq">
           <h2 className="font-display text-xl font-semibold">
             Common questions
           </h2>
           <div className="mt-5 space-y-3">
-            {FAQS.slice(0, 4).map((f) => (
+            {page.faqs.map((f) => (
               <details
                 key={f.question}
                 className="rounded-2xl border border-border bg-bg-card p-5"

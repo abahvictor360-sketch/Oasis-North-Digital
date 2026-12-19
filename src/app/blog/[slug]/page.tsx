@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
-import { getPosts, getSettings } from "@/lib/data";
+import { getPosts, getPublicSettings } from "@/lib/data";
 import { getSiteUrl } from "@/lib/site-url";
 import { slugify } from "@/lib/slug";
 import PostBody from "@/components/PostBody";
@@ -50,7 +50,7 @@ export default async function PostPage({
   const found = await findPost(slug);
   if (!found) notFound();
   const { post, posts } = found;
-  const { profile } = await getSettings();
+  const { profile } = await getPublicSettings();
   const site = getSiteUrl();
 
   const more = posts

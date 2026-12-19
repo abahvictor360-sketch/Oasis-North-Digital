@@ -75,7 +75,7 @@ export const HERO = {
 export const ABOUT = {
   eyebrow: "ABOUT THE STUDIO",
   headline: "A focused studio with senior hands on every project.",
-  body: "Oasis Orchard Stack gives Canadian businesses, entrepreneurs and individuals a digital partner they can actually reach. The studio was founded by developer Victor Abah and builds on more than six years of shipping websites, business applications and the technical support that keeps them running, for clients in real estate, hospitality, healthcare, retail, logistics and SaaS. We explain decisions in plain language, agree scope, milestones and a fixed quote in Canadian dollars before work begins, and build with Canadian expectations in mind: privacy, accessibility, bilingual readiness and the payment methods your customers already use.",
+  body: "Oasis Orchard Stack gives Canadian businesses, entrepreneurs and individuals a digital partner they can actually reach. The studio builds on more than six years of shipping websites, business applications and the technical support that keeps them running, for clients in real estate, hospitality, healthcare, retail, logistics and SaaS. We explain decisions in plain language, agree scope, milestones and a fixed quote in Canadian dollars before work begins, and build with Canadian expectations in mind: privacy, accessibility, bilingual readiness and the payment methods your customers already use.",
 };
 
 export type Experience = {
@@ -793,6 +793,8 @@ export type ServicePage = {
   sells: string[];
   deliverables: string[];
   category?: PortfolioCategory;
+  /** Questions specific to this service: shown on its page and marked up as FAQPage. */
+  faqs: Faq[];
 };
 
 export const SERVICE_PAGES: ServicePage[] = [
@@ -822,6 +824,28 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Launch, domain, DNS and hosting handled, then ongoing support",
     ],
     category: "Websites",
+    faqs: [
+      {
+        question: "Which platform will my website be built on?",
+        answer:
+          "Next.js, WordPress or Framer, chosen by what the site has to do and who will edit it. Next.js suits sites with booking, ordering or custom features; WordPress and Framer suit teams that want to edit pages themselves in a familiar editor. We recommend one in the quote and explain why.",
+      },
+      {
+        question: "Can I update the website myself after launch?",
+        answer:
+          "Yes. Every site comes with a content editor for text, images, services and prices, so routine changes do not need a developer. Larger changes, new features and integrations can be handled on a monthly support plan.",
+      },
+      {
+        question: "Can my website take bookings, orders or payments?",
+        answer:
+          "Yes. We build booking, online ordering, quote requests and e-commerce into the site itself, with payments through providers such as Stripe, Square and PayPal, so a customer can act on the page instead of being sent to a phone number.",
+      },
+      {
+        question: "Will my website be set up for Google and AI search?",
+        answer:
+          "Yes. Each site launches with page titles and descriptions, structured data, a sitemap and local SEO for the city you serve, on fast, accessible pages that search engines and answer engines can read. Nobody can honestly guarantee a ranking, but the technical foundation is done properly from day one.",
+      },
+    ],
   },
   {
     slug: "app-development",
@@ -848,6 +872,28 @@ export const SERVICE_PAGES: ServicePage[] = [
       "An audit log of who changed what, and the reports your team needs",
     ],
     category: "App Development",
+    faqs: [
+      {
+        question: "Should I build a mobile app or a web app?",
+        answer:
+          "It depends on where your users are. Staff and customers who work on phones often need a mobile app; dashboards and admin work usually suit the web. We build mobile apps in React Native and web apps in React and Next.js on one shared database and API, so you can start with one and add the other without rebuilding.",
+      },
+      {
+        question: "Will the app be published on the App Store and Google Play?",
+        answer:
+          "Yes. Mobile apps are built in React Native and prepared for both the App Store and Google Play, alongside the web app and admin panel your team uses to run it.",
+      },
+      {
+        question: "Does the app keep working when the internet drops?",
+        answer:
+          "It can. Offline handling is part of the build where the work demands it, so sales, check-ins or records are saved on the device and synced when the connection returns. Our point-of-sale app keeps selling when the network drops.",
+      },
+      {
+        question: "How is the data in a custom app kept secure?",
+        answer:
+          "Data sits in Supabase or Postgres with roles, permissions and row-level security, so each person only sees what they should. An audit log records who changed what, and payments go through established providers rather than being stored in the app.",
+      },
+    ],
   },
   {
     slug: "business-automation",
@@ -873,6 +919,28 @@ export const SERVICE_PAGES: ServicePage[] = [
       "AI features with retrieval over your data, guardrails and human fallbacks",
       "Error alerts and logging, so a broken step is noticed before a customer does",
       "Documentation your team can follow, and support on a monthly plan",
+    ],
+    faqs: [
+      {
+        question: "What should we automate first?",
+        answer:
+          "Start with the work your team repeats the same way every time and that costs the most hours: lead follow-up, invoicing, booking reminders or reporting. Every automation project begins with a workflow audit that shows where the time is going and ranks what to automate first.",
+      },
+      {
+        question: "Do we have to replace the tools we already use?",
+        answer:
+          "No. We connect the CRM, forms, accounting, booking and email tools you already pay for through their APIs and webhooks, so information moves between them automatically instead of being re-typed.",
+      },
+      {
+        question: "Is an AI assistant safe to put in front of customers?",
+        answer:
+          "It can be, when it is built properly. Our AI assistants answer from your own policies and records rather than guessing, have guardrails on what they will discuss, and hand the conversation to a person for anything they should not handle.",
+      },
+      {
+        question: "What happens if an automation breaks?",
+        answer:
+          "Every automation has error alerts and logging, so a failed step is noticed and fixed before a customer notices it. You also get documentation your team can follow, with ongoing support available on a monthly plan.",
+      },
     ],
   },
   {
@@ -902,6 +970,29 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Meetings in your time zone, Pacific to Atlantic",
       "Hosting, domains and email set up and kept running afterwards",
     ],
+    faqs: [
+      {
+        question: "Do you quote and invoice in Canadian dollars?",
+        answer:
+          "Yes. Every project gets a fixed scope, a timeline and a price in Canadian dollars before work starts, and invoices are in CAD.",
+      },
+      {
+        question: "Can you build a website in English and French?",
+        answer:
+          "Yes. Sites can be built bilingual-ready with English and French versions. Translation is supplied by you or a professional translator, and we build the site so both languages are easy to keep up to date.",
+      },
+      {
+        question:
+          "Do your forms and email lists follow Canadian privacy and anti-spam rules?",
+        answer:
+          "They are designed with them in mind: forms collect only what you need and explain why, and email sign-ups include consent and unsubscribe options that support Canada's anti-spam legislation. We are developers, not lawyers, so for specific compliance obligations we work alongside your legal advisor.",
+      },
+      {
+        question: "Do you work with clients outside my province?",
+        answer:
+          "Yes. We work remotely with clients across Canada, from British Columbia to the Atlantic provinces, with meetings booked in your time zone.",
+      },
+    ],
   },
   {
     slug: "tech-support",
@@ -924,6 +1015,30 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Integration and API faults traced through logs to the failing call",
       "Written notes on what was wrong and what was changed",
       "Ongoing support on a monthly plan where that makes more sense than call-outs",
+    ],
+    faqs: [
+      {
+        question:
+          "Can you take over a website or app from a previous developer?",
+        answer:
+          "Yes. Handover work is a regular part of what we do: we get access to the hosting, domain, code and accounts, work out how the project is set up, fix what is broken and document it so you are not dependent on one person again.",
+      },
+      {
+        question:
+          "Do I need a monthly plan, or can I get help with a single problem?",
+        answer:
+          "Either. A single fault can be diagnosed and fixed on its own. If your site or app needs regular updates, hosting and monitoring, a monthly plan usually costs less than repeated call-outs.",
+      },
+      {
+        question: "Will I know what was wrong and what was changed?",
+        answer:
+          "Yes. Every fix comes with written notes covering the actual cause, what was changed and how to avoid it, so the same issue does not come back next week.",
+      },
+      {
+        question: "Can you fix email that lands in spam or will not send?",
+        answer:
+          "Yes. Email problems usually come down to domain settings such as SPF, DKIM and DMARC records, or a form or integration pointing at the wrong service. We trace the cause through DNS records and logs and fix it at the source.",
+      },
     ],
   },
 ];
@@ -1122,7 +1237,7 @@ export const SEO = {
   // AEO: a concise, factual summary that feeds structured data so AI answer
   // engines (ChatGPT, Perplexity, Google AI) can describe the studio accurately.
   aiSummary:
-    "Oasis Orchard Stack is a Canadian digital studio offering website development, custom web and mobile app development, and business automation, including AI assistants grounded in a company's own data. It works remotely with businesses, entrepreneurs and individuals across Canada, quotes fixed prices in Canadian dollars, and supports what it launches with hosting, maintenance and technical support. The studio was founded by developer Victor Abah, who brings 6+ years of building production websites and applications. Portfolio work includes a point-of-sale and inventory app (Xpel POS), a school management system (SchoolHub), a hospital website with appointment booking (Deem Hospital), a freight and logistics website (Jhflogistics), restaurant ordering (Everything Food), e-commerce storefronts (Ajusti, Lume), a multi-property hospitality group site with direct booking (Gateway Lodge Group) and SaaS product sites (FoxyAI, Leadloop, BizGrowth, Finbolt, NexaConnect). Technologies: Next.js, React, React Native, TypeScript, Supabase and Postgres, WordPress, Framer, APIs, webhooks and workflow automation.",
+    "Oasis Orchard Stack is a Canadian digital studio offering website development, custom web and mobile app development, and business automation, including AI assistants grounded in a company's own data. It works remotely with businesses, entrepreneurs and individuals across Canada, quotes fixed prices in Canadian dollars, and supports what it launches with hosting, maintenance and technical support. The team brings 6+ years of building production websites and applications. Portfolio work includes a point-of-sale and inventory app (Xpel POS), a school management system (SchoolHub), a hospital website with appointment booking (Deem Hospital), a freight and logistics website (Jhflogistics), restaurant ordering (Everything Food), e-commerce storefronts (Ajusti, Lume), a multi-property hospitality group site with direct booking (Gateway Lodge Group) and SaaS product sites (FoxyAI, Leadloop, BizGrowth, Finbolt, NexaConnect). Technologies: Next.js, React, React Native, TypeScript, Supabase and Postgres, WordPress, Framer, APIs, webhooks and workflow automation.",
   // Site-ownership verification codes (paste from the respective consoles).
   googleVerification: "", // Google Search Console → google-site-verification
   bingVerification: "", // Bing Webmaster (powers ChatGPT/Copilot AEO) → msvalidate.01

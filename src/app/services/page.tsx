@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import PageShell from "@/components/PageShell";
 
 export const metadata: Metadata = pageMetadata({
-  title: `Services | Web development, apps & automation in Canada | ${BRAND_NAME}`,
+  title: `Web, App & Automation Services in Canada | ${BRAND_NAME}`,
   description:
     "Website development, custom app development, business automation and AI, and ongoing support & hosting for businesses and individuals across Canada.",
   path: "/services",

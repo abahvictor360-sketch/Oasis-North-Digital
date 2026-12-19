@@ -10,3 +10,17 @@ export function mergeContentDefaults<T extends object>(
   }
   return merged;
 }
+
+// The founder is no longer named on the public site. CMS copy saved before
+// that change still carries these sentences; rewrite them where they appear.
+const FOUNDER_MENTIONS: [string, string][] = [
+  ["The studio was founded by developer Victor Abah and builds on", "The studio builds on"],
+  ["The studio was founded by developer Victor Abah, who brings 6+ years", "The team brings 6+ years"],
+];
+
+export function withoutFounder(text: string): string {
+  return FOUNDER_MENTIONS.reduce(
+    (out, [from, to]) => out.split(from).join(to),
+    text,
+  );
+}

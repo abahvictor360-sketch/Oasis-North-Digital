@@ -35,6 +35,18 @@ Completed checks: 20 automated tests passed, repository lint passed, and the pro
 
 Automated tests cover metadata inheritance, canonical normalization, remote image URLs, snippet boundaries, script-safe JSON-LD, homepage graph/content agreement, sitemap timestamps, missing article slugs and CMS location handling. The production crawl checks public page status, canonical URLs, social metadata, JSON parsing, headings, image paths, sitemap contents and index controls. These checks do not establish rankings, actual Google index inclusion, Core Web Vitals or third-party rich-result approval.
 
+## December 2026 update
+
+Audit date: 19 December 2026, against a local production build of all 59 sitemap URLs plus `/book`.
+
+| Area | Change |
+| --- | --- |
+| Duplicate projects | Lume, Travel360, Luxury Watches and Cardx were each listed twice, producing `-2` pages with the same title and screenshot. Repeated projects (same live link, or same title without a link) are now dropped, and the old `-2` URLs redirect permanently to the page that was kept. |
+| Project snippets | Eight project pages had 66–89 character descriptions. Short editorial summaries are now followed by the case study text, giving 150–160 character snippets. |
+| Services title | Shortened from 81 to 66 characters so it is not truncated in results. |
+| Service-page answers | Each service page now answers four questions specific to that service instead of repeating four general ones, with matching `FAQPage` markup and the same answers in `llms.txt`. The service provider node uses the same `ProfessionalService` type and `@id` as the homepage. |
+| Founder | The founder is no longer named on public pages, in structured data, in `llms.txt` or in the data sent to the browser. Name, title and photo remain editable in the admin. Run `supabase/migrations/2026-12-19-remove-founder.sql` to clean the stored About text; public pages already rewrite it until then. |
+
 ## Account-side follow-through
 
 1. Inspect the www homepage and representative service/project URLs in Google Search Console, then submit `https://oasisorchardstack.com/sitemap.xml` if it is not already submitted.

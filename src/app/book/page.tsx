@@ -4,7 +4,7 @@ import PageShell from "@/components/PageShell";
 import BookingForm from "@/components/BookingForm";
 import JsonLd from "@/components/JsonLd";
 import { BRAND_NAME } from "@/content/site";
-import { getSettings } from "@/lib/data";
+import { getPublicSettings } from "@/lib/data";
 import { bookingDateRange } from "@/lib/booking";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -39,7 +39,7 @@ export default async function BookPage({
   searchParams: Promise<{ topic?: string }>;
 }) {
   const [{ profile }, { topic }] = await Promise.all([
-    getSettings(),
+    getPublicSettings(),
     searchParams,
   ]);
   return (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
-import { getSettings } from "@/lib/data";
+import { getPublicSettings } from "@/lib/data";
 import SiteHeader from "./SiteHeader";
 import Footer from "./Footer";
 import BookButton from "./BookButton";
@@ -27,7 +27,7 @@ export default async function PageShell({
   children: ReactNode;
 }) {
   const back = breadcrumb ?? { href: "/", label: "Home" };
-  const { profile } = await getSettings();
+  const { profile } = await getPublicSettings();
   return (
     <>
       <SiteHeader profile={profile} />

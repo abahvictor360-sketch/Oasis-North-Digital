@@ -1,5 +1,5 @@
 import { getSiteUrl } from "@/lib/site-url";
-import { getSettings, getPortfolio, getServices, getPosts } from "@/lib/data";
+import { getPublicSettings, getPortfolio, getServices, getPosts } from "@/lib/data";
 import { slugify, withSlugs } from "@/lib/slug";
 import { SERVICE_PAGES, FAQS } from "@/content/site";
 
@@ -13,7 +13,7 @@ export const revalidate = 300;
 export async function GET() {
   const site = getSiteUrl();
   const [{ profile, about }, portfolio, services, posts] = await Promise.all([
-    getSettings(),
+    getPublicSettings(),
     getPortfolio(),
     getServices(),
     getPosts(),
@@ -58,6 +58,12 @@ export async function GET() {
     "## Questions and answers",
     ...FAQS.map((f) => `### ${f.question}\n${f.answer}`),
     "",
+    ...SERVICE_PAGES.flatMap((s) => [
+      `## ${s.metaTitle.split(" | ")[0]}: questions and answers`,
+      `Source: ${site}/services/${s.slug}`,
+      ...s.faqs.map((f) => `### ${f.question}\n${f.answer}`),
+      "",
+    ]),
   ];
 
   return new Response(lines.join("\n"), {

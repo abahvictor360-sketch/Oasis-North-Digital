@@ -16,7 +16,7 @@ import JsonLd from "@/components/JsonLd";
 import { homeStructuredData } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import {
-  getSettings,
+  getPublicSettings,
   getEducation,
   getServices,
   getSkills,
@@ -30,7 +30,7 @@ export const revalidate = 300;
 
 // SEO — title/description/keywords/OG are editable in /admin → General → SEO & AEO.
 export async function generateMetadata(): Promise<Metadata> {
-  const { seo } = await getSettings();
+  const { seo } = await getPublicSettings();
   const otherVerification: Record<string, string> = {};
   if (seo.bingVerification)
     otherVerification["msvalidate.01"] = seo.bingVerification;
@@ -72,7 +72,7 @@ export default async function Home() {
     testimonials,
     clients,
   ] = await Promise.all([
-    getSettings(),
+    getPublicSettings(),
     getEducation(),
     getServices(),
     getSkills(),

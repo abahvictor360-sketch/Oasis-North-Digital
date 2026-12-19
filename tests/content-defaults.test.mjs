@@ -15,7 +15,7 @@ vm.runInNewContext(
   }).outputText,
   context,
 );
-const { mergeContentDefaults } = context.exports;
+const { mergeContentDefaults, withoutFounder } = context.exports;
 
 function exportsFrom(relativePath, imports = {}) {
   const scoped = {
@@ -54,7 +54,8 @@ function dataLoader(settings, services = []) {
     },
     "@/content/site": fallback,
     "@/content/legacy-copy": legacy,
-    "./content-defaults": { mergeContentDefaults },
+    "./content-defaults": { mergeContentDefaults, withoutFounder },
+    "./portfolio": { uniquePortfolio: (items) => items },
   });
 }
 
@@ -130,4 +131,14 @@ test("the real services loader refreshes exact defaults but keeps editorial chan
     fallback.SERVICES.find((item) => item.title === title).description,
   );
   assert.equal(services[1].description, "Custom service description");
+});
+
+test("stored About copy no longer names the founder", async () => {
+  const body =
+    "Intro. The studio was founded by developer Victor Abah and builds on six years.";
+  const { getSettings } = dataLoader({ about: { body } });
+  const settings = await getSettings();
+  assert.equal(settings.about.body, "Intro. The studio builds on six years.");
+  assert.doesNotMatch(settings.seo.aiSummary, /founded by/i);
+  assert.doesNotMatch(fallback.ABOUT.body, /founded by/i);
 });

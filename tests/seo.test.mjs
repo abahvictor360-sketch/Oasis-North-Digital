@@ -183,7 +183,7 @@ test("sitemap excludes empty blog and does not invent modification timestamps", 
 test("llms.txt mirrors public biography and derives missing post slugs", async () => {
   const staleSummary = "This is not public biography copy";
   const data = {
-    getSettings: async () => ({
+    getPublicSettings: async () => ({
       profile: content.PROFILE,
       about: content.ABOUT,
       seo: { ...content.SEO, aiSummary: staleSummary },
@@ -204,6 +204,63 @@ test("llms.txt mirrors public biography and derives missing post slugs", async (
   const text = await response.text();
   assert.match(response.headers.get("content-type"), /text\/plain/);
   assert.ok(text.includes(content.ABOUT.body));
-  assert.ok(text.includes("https://oasisorchardstack.com/blog/an-example-post"));
+  assert.ok(
+    text.includes("https://oasisorchardstack.com/blog/an-example-post"),
+  );
   assert.equal(text.includes(staleSummary), false);
+});
+
+test("repeated portfolio projects keep one page instead of a duplicate -2 page", () => {
+  const items = [
+    {
+      title: "Lume",
+      category: "Websites",
+      description: "a",
+      image: "",
+      link: "https://lume.example/",
+    },
+    {
+      title: "Xtend",
+      category: "App Development",
+      description: "b",
+      image: "",
+    },
+    {
+      title: "Lume",
+      category: "Websites",
+      description: "c",
+      image: "",
+      link: "https://LUME.example",
+    },
+    {
+      title: "Xtend",
+      category: "App Development",
+      description: "d",
+      image: "",
+    },
+  ];
+  const unique = portfolio.uniquePortfolio(items);
+  assert.deepEqual(
+    unique.map((i) => i.description),
+    ["a", "b"],
+  );
+  const unchanged = portfolio.uniquePortfolio(content.PORTFOLIO);
+  const slugs = slug.withSlugs(unchanged, (p) => p.title).map((e) => e.slug);
+  assert.equal(
+    slugs.some((s) => /-\d+$/.test(s)),
+    false,
+  );
+});
+
+test("every service page answers its own questions", () => {
+  const seen = new Set();
+  for (const page of content.SERVICE_PAGES) {
+    assert.ok(page.faqs.length >= 3, `${page.slug} needs service questions`);
+    for (const f of page.faqs) {
+      assert.ok(f.question.endsWith("?"));
+      assert.ok(f.answer.length > 80);
+      assert.equal(seen.has(f.question), false, `duplicate: ${f.question}`);
+      seen.add(f.question);
+    }
+  }
 });

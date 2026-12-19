@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
-import { getPortfolio, getSettings } from "@/lib/data";
+import { getPortfolio, getPublicSettings } from "@/lib/data";
 import { withSlugs } from "@/lib/slug";
 import { getSiteUrl } from "@/lib/site-url";
 import PageShell from "@/components/PageShell";
@@ -21,6 +21,19 @@ async function findProject(slug: string) {
   return match ? { project: match.item, all: entries } : null;
 }
 
+/** A duplicate project's old "-2" URL points at the page that was kept. */
+async function retiredDuplicate(slug: string) {
+  const base = slug.match(/^(.+)-\d+$/)?.[1];
+  if (!base) return null;
+  return (await findProject(base)) ? `/work/${base}` : null;
+}
+
+/** Search snippet: the editorial summary, then the case study to fill it out. */
+function projectDescription(summary: string | undefined, body: string) {
+  if (!summary) return body;
+  return summary.length >= 140 ? summary : `${summary} ${body}`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -28,12 +41,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const found = await findProject(slug);
-  if (!found) return { title: "Project not found" };
+  if (!found) {
+    const target = await retiredDuplicate(slug);
+    if (target) permanentRedirect(target);
+    return { title: "Project not found" };
+  }
   const { project } = found;
   const kind = project.category === "App Development" ? "app" : "website";
   return pageMetadata({
     title: `${project.title} — ${kind} built by ${BRAND_NAME}`,
-    description: PROJECT_PRESENTATION[slug]?.summary ?? project.description,
+    description: projectDescription(
+      PROJECT_PRESENTATION[slug]?.summary,
+      project.description,
+    ),
     path: `/work/${slug}`,
     image: project.image || undefined,
   });
@@ -46,9 +66,13 @@ export default async function ProjectPage({
 }) {
   const { slug } = await params;
   const found = await findProject(slug);
-  if (!found) notFound();
+  if (!found) {
+    const target = await retiredDuplicate(slug);
+    if (target) permanentRedirect(target);
+    notFound();
+  }
   const { project, all } = found;
-  const { profile } = await getSettings();
+  const { profile } = await getPublicSettings();
   const site = getSiteUrl();
   const isApp = project.category === "App Development";
   const presentation = PROJECT_PRESENTATION[slug];

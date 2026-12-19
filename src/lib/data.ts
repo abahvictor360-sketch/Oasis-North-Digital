@@ -8,7 +8,8 @@ import { cache } from "react";
 import { createPublicClient } from "./supabase";
 import * as fallback from "@/content/site";
 import { LEGACY_COPY, LEGACY_SERVICE_COPY } from "@/content/legacy-copy";
-import { mergeContentDefaults } from "./content-defaults";
+import { mergeContentDefaults, withoutFounder } from "./content-defaults";
+import { uniquePortfolio } from "./portfolio";
 import type {
   Experience,
   Education,
@@ -29,6 +30,16 @@ type Settings = {
   contact: typeof fallback.CONTACT;
   seo: typeof fallback.SEO;
 };
+
+const withoutFounderInAbout = (about: Settings["about"]) => ({
+  ...about,
+  body: withoutFounder(about.body ?? ""),
+});
+
+const withoutFounderInSeo = (seo: Settings["seo"]) => ({
+  ...seo,
+  aiSummary: withoutFounder(seo.aiSummary ?? ""),
+});
 
 export const getSettings = cache(async (): Promise<Settings> => {
   const sb = createPublicClient();
@@ -54,17 +65,40 @@ export const getSettings = cache(async (): Promise<Settings> => {
         LEGACY_COPY.profile,
       ),
       hero: mergeContentDefaults(base.hero, data.hero, LEGACY_COPY.hero),
-      about: mergeContentDefaults(base.about, data.about, LEGACY_COPY.about),
+      about: withoutFounderInAbout(
+        mergeContentDefaults(base.about, data.about, LEGACY_COPY.about),
+      ),
       contact: mergeContentDefaults(
         base.contact,
         data.contact,
         LEGACY_COPY.contact,
       ),
-      seo: mergeContentDefaults(base.seo, data.seo, LEGACY_COPY.seo),
+      seo: withoutFounderInSeo(
+        mergeContentDefaults(base.seo, data.seo, LEGACY_COPY.seo),
+      ),
     };
   } catch {
     return base;
   }
+});
+
+/**
+ * Settings for public pages. The founder's name, title and photo stay editable
+ * in the admin but are blanked here so they never reach a public page, its
+ * structured data or the payload sent to the browser.
+ */
+export const getPublicSettings = cache(async (): Promise<Settings> => {
+  const settings = await getSettings();
+  return {
+    ...settings,
+    // PROFILE is declared `as const`, so its type pins these to the defaults.
+    profile: {
+      ...settings.profile,
+      founder: "",
+      founderRole: "",
+      headshot: "",
+    } as unknown as Settings["profile"],
+  };
 });
 
 async function loadList<T>(
@@ -138,20 +172,22 @@ export const getSkills = () =>
     fallback.SKILLS,
   );
 
-export const getPortfolio = () =>
-  loadList<PortfolioItem>(
-    "portfolio_items",
-    (r) => ({
-      id: String(r.id),
-      title: r.title as string,
-      category: r.category as PortfolioItem["category"],
-      description: (r.description as string) ?? "",
-      image: (r.image_url as string) ?? "",
-      link: (r.link as string) ?? undefined,
-      video: (r.video_url as string) ?? undefined,
-      isVideoPlaceholder: Boolean(r.is_video) && !r.video_url && !r.image_url,
-    }),
-    fallback.PORTFOLIO,
+export const getPortfolio = async () =>
+  uniquePortfolio(
+    await loadList<PortfolioItem>(
+      "portfolio_items",
+      (r) => ({
+        id: String(r.id),
+        title: r.title as string,
+        category: r.category as PortfolioItem["category"],
+        description: (r.description as string) ?? "",
+        image: (r.image_url as string) ?? "",
+        link: (r.link as string) ?? undefined,
+        video: (r.video_url as string) ?? undefined,
+        isVideoPlaceholder: Boolean(r.is_video) && !r.video_url && !r.image_url,
+      }),
+      fallback.PORTFOLIO,
+    ),
   );
 
 /** Published posts, newest first. Drafts never reach the public site. */
